@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas VI AKAH · Islamic Center Samarinda</title>
+
+<!-- ===== FONTS ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cinzel:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ===== ICONS ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- ===== STYLESHEET ===== -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ===== PROGRESS & CURSOR ===== -->
+<div class="progress-line" id="progressLine"></div>
+<div class="cur-dot"  id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="islamic-bg"></div>
+
+<!-- ===== MINI GAME BUTTON ===== -->
+<button id="miniGameBtn" style="display:none;">
+  <div class="mg-dot"></div>
+  MINI GAMES
+</button>
+
+<!-- ===== MINI GAME OVERLAY ===== -->
+<div id="mgOverlay">
+  <div class="mg-header">
+    <div class="mg-title">✦ Mini Games · VI AKAH</div>
+    <button class="mg-close" id="mgClose">✕ TUTUP</button>
+  </div>
+  <div class="mg-menu">
+    <button class="mg-tab active" data-game="tetris"><div class="mg-icon">🟦</div>TETRIS</button>
+    <button class="mg-tab"        data-game="flappy"><div class="mg-icon">🐦</div>FLAPPY BIRD</button>
+    <button class="mg-tab"        data-game="guess" ><div class="mg-icon">🔤</div>GUESS THE WORD</button>
+    <button class="mg-tab"        data-game="quiz"  ><div class="mg-icon">❓</div>KUIS 6 AKAH</button>
+  </div>
+  <div class="mg-game-area" id="mgGameArea"></div>
+</div>
+
+<!-- ===== COUNTDOWN SCREEN ===== -->
+<div id="countdown-screen" class="jv-screen">
+  <div class="jv-scanline"></div>
+  <div class="jv-corner tl"></div><div class="jv-corner tr"></div>
+  <div class="jv-corner bl"></div><div class="jv-corner br"></div>
+
+  <div class="jv-data left">
+    <span>SYS_LOCK · ACTIVE</span>
+    <span>NODE · VI-AKAH-2026</span>
+    <span>PROTOCOL · COUNTDOWN</span>
+    <span>TIMEZONE · WITA+8</span>
+    <span>STATUS · WAITING</span>
+  </div>
+  <div class="jv-data right">
+    <span>ENCRYPT · AES-256</span>
+    <span>AUTH · PENDING</span>
+    <span>UNLOCK · 25.05.2026</span>
+    <span>REGION · SAMARINDA</span>
+    <span>VERSION · 1.0</span>
+  </div>
+
+  <div class="jv-panel">
+    <div class="jv-hud-top">
+      <div class="jv-hud-dots">
+        <div class="jv-dot"></div><div class="jv-dot"></div><div class="jv-dot"></div>
+      </div>
+      <span class="jv-hud-txt">KELAS VI AKAH · SYSTEM LOCK</span>
+      <span class="jv-hud-txt">ID:VI-AKAH-2026</span>
+    </div>
+
+    <div class="jv-body">
+      <!-- Orbital -->
+      <div class="jv-orbital" style="width:160px;height:160px;">
+        <div class="jv-ring" style="width:160px;height:160px;border-top-color:rgba(200,164,50,.7);border-right-color:rgba(200,164,50,.1);animation:orbCW 3s linear infinite;"></div>
+        <div class="jv-ring" style="width:128px;height:128px;border-bottom-color:rgba(200,164,50,.4);border-left-color:rgba(200,164,50,.1);animation:orbCCW 2s linear infinite;"></div>
+        <div class="jv-ring" style="width:96px;height:96px;border-top-color:rgba(200,164,50,.25);animation:orbCW 4.5s linear infinite;"></div>
+        <div class="jv-ring" style="width:64px;height:64px;border-bottom-color:rgba(200,164,50,.5);animation:orbCCW 1.5s linear infinite;"></div>
+        <div class="jv-orb-dot" style="top:0;left:calc(50% - 3.5px);transform-origin:3.5px 80px;animation:orbCW 3s linear infinite;"></div>
+        <div class="jv-core" style="width:52px;height:52px;">
+          <span style="font-family:var(--ff-arabic);font-size:1.3rem;color:var(--gold);filter:drop-shadow(0 0 8px rgba(200,164,50,.8));">☪</span>
+        </div>
+      </div>
+
+      <div class="cd-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+
+      <!-- Clock -->
+      <div class="cd-clock-wrap">
+        <div class="cd-city">Samarinda · WITA (UTC+8)</div>
+        <div class="cd-clock" id="cdClock">--:--:--</div>
+        <div class="cd-date"  id="cdDate">--, -- --- ----</div>
+      </div>
+
+      <!-- Target label -->
+      <div class="cd-target-row">
+        <div class="cd-tline"></div>
+        <div class="cd-ttxt">UNLOCK · 25 MEI 2026 · 00:00:00 WITA</div>
+        <div class="cd-tline"></div>
+      </div>
+
+      <!-- Countdown units -->
+      <div class="cd-units">
+        <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cdDays">--</div></div><div class="cd-lbl">Hari</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cdHours">--</div></div><div class="cd-lbl">Jam</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cdMins">--</div></div><div class="cd-lbl">Menit</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-box"><div class="cd-num" id="cdSecs">--</div></div><div class="cd-lbl">Detik</div></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="cd-prog-wrap">
+        <div class="cd-prog-labels">
+          <span>PROGRESS MENUJU HARI WISUDA</span>
+          <span id="cdPct">0%</span>
+        </div>
+        <div class="cd-prog-track"><div class="cd-prog-fill" id="cdFill"></div></div>
+      </div>
+
+      <!-- Status -->
+      <div class="cd-status">
+        <span class="cd-blink">▶</span> SISTEM TERKUNCI · TUNGGU TANGGAL 25 MEI 2026<br>
+        SABAR YA — HARI WISUDA SEBENTAR LAGI <span class="cd-blink">✦</span>
+      </div>
+
+      <!-- Bypass input -->
+      <div class="cd-bypass-wrap">
+        <div class="cd-bypass-row">
+          <input type="password" id="cdBypassInput" class="cd-bypass-input"
+            placeholder="Punya kode rahasia? Masukkan di sini..."
+            autocomplete="off" spellcheck="false">
+          <button class="cd-bypass-btn" id="cdBypassBtn">MASUK</button>
+        </div>
+        <div class="cd-bypass-err" id="cdBypassErr">⚠ Kode salah. Coba lagi.</div>
+      </div>
+    </div><!-- /jv-body -->
+
+    <div class="jv-hud-bot">
+      <span>KELAS VI AKAH</span>
+      <div class="jv-prog-bar"></div>
+      <span>ISLAMIC CENTER SAMARINDA</span>
+    </div>
+  </div><!-- /jv-panel -->
+</div><!-- /countdown-screen -->
+
+<!-- ===== PASS GATE ===== -->
+<div id="passgate" class="jv-screen" style="display:none;z-index:10001;">
+  <div class="jv-scanline"></div>
+  <div class="jv-corner tl"></div><div class="jv-corner tr"></div>
+  <div class="jv-corner bl"></div><div class="jv-corner br"></div>
+
+  <div class="jv-data left">
+    <span>AUTH · REQUIRED</span><span>NODE · VI-AKAH</span>
+    <span>TIMER · ELAPSED</span><span>INPUT · WAITING</span>
+  </div>
+  <div class="jv-data right">
+    <span>ENCRYPT · ON</span><span>ATTEMPT · MONITORED</span>
+    <span>REGION · SAMARINDA</span><span>DATE · 25.05.2026</span>
+  </div>
+
+  <div class="jv-panel">
+    <div class="jv-hud-top">
+      <div class="jv-hud-dots"><div class="jv-dot"></div><div class="jv-dot"></div><div class="jv-dot"></div></div>
+      <span class="jv-hud-txt">AUTHENTICATION · VI AKAH SYSTEM</span>
+      <span class="jv-hud-txt">WITA ✦ UNLOCKED</span>
+    </div>
+
+    <div class="jv-body">
+      <div class="jv-orbital" style="width:140px;height:140px;">
+        <div class="jv-ring" style="width:140px;height:140px;border-top-color:rgba(200,164,50,.7);border-right-color:rgba(200,164,50,.1);animation:orbCW 3s linear infinite;"></div>
+        <div class="jv-ring" style="width:110px;height:110px;border-bottom-color:rgba(200,164,50,.4);animation:orbCCW 2s linear infinite;"></div>
+        <div class="jv-ring" style="width:82px;height:82px;border-top-color:rgba(200,164,50,.25);animation:orbCW 4.5s linear infinite;"></div>
+        <div class="jv-ring" style="width:56px;height:56px;border-bottom-color:rgba(200,164,50,.5);animation:orbCCW 1.5s linear infinite;"></div>
+        <div class="jv-orb-dot" style="top:0;left:calc(50% - 3.5px);transform-origin:3.5px 70px;animation:orbCW 3s linear infinite;"></div>
+        <div class="jv-core" style="width:44px;height:44px;"><span style="font-size:1.1rem;">🔐</span></div>
+      </div>
+
+      <div class="pg-arabic">بِسْمِ اللَّهِ</div>
+      <div class="pg-title">Masukkan Kode Akses</div>
+
+      <div class="pg-input-section">
+        <div class="pg-input-label">Kode Rahasia</div>
+        <div class="pg-input-wrap">
+          <input type="password" id="gateInput" class="pg-input"
+            placeholder="Ketik kode di sini..."
+            autocomplete="off" spellcheck="false">
+          <button class="pg-eye" id="gatePwToggle" type="button" tabindex="-1">
+            <i class="fas fa-eye" id="gatePwIcon"></i>
+          </button>
+        </div>
+        <div class="pg-clue">// Petunjuk: <span class="pg-clue-key">kebersamaan</span></div>
+        <div class="pg-error" id="gateError">Kode salah. Coba lagi.</div>
+        <button class="pg-submit" id="gateSubmit">
+          <div class="pg-submit-dot"></div>AKSES SISTEM
+        </button>
+      </div>
+    </div>
+
+    <div class="jv-hud-bot">
+      <span>VI AKAH</span>
+      <div class="jv-prog-bar"></div>
+      <span>ISLAMIC CENTER SAMARINDA · 2026</span>
+    </div>
+  </div>
+</div><!-- /passgate -->
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash" style="display:none;">
+  <div class="splash-star-bg"></div>
+  <div class="splash-ornament">
+    <svg viewBox="0 0 400 400" fill="none">
+      <g stroke="#c8a432" stroke-width="0.5" opacity="0.8">
+        <polygon points="200,40 220,160 320,80 230,180 340,200 230,220 320,320 220,240 200,360 180,240 80,320 170,220 60,200 170,180 80,80 180,160"/>
+        <circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="80"/>
+        <line x1="200" y1="50" x2="200" y2="350"/>
+        <line x1="50"  y1="200" x2="350" y2="200"/>
+        <line x1="94"  y1="94"  x2="306" y2="306"/>
+        <line x1="306" y1="94"  x2="94"  y2="306"/>
+      </g>
+    </svg>
+  </div>
+  <div class="splash-content">
+    <div class="splash-emblem">
+      <div class="splash-emblem-outer"></div>
+      <div class="star-shape"></div>
+    </div>
+    <div class="splash-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div>
+      <div class="splash-name">Kelas VI AKAH</div>
+      <div class="splash-name-sub">Islamic Center Samarinda · 2026</div>
+    </div>
+    <div class="splash-year">Kenangan Terbaik · Bersama Selamanya</div>
+    <div class="splash-divider">
+      <div class="splash-divider-line"></div>
+      <div class="splash-divider-gem"></div>
+      <div class="splash-divider-line"></div>
+    </div>
+    <div class="splash-controls">
+      <div class="music-row">
+        <span>Musik latar</span>
+        <div class="toggle" id="toggleBtn"></div>
+        <span id="musicLabel">Matikan</span>
+      </div>
+      <button class="enter-btn" id="enterBtn">Masuk ke Kenangan</button>
+    </div>
+  </div>
+</div><!-- /splash -->
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="main" style="display:none;">
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#home" class="nav-logo"><div class="nav-logo-gem"></div>VI AKAH</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#whatisclass">Kelas</a></li>
+      <li><a href="#gallery">Kenangan</a></li>
+      <li><a href="#skills">Skill</a></li>
+      <li><a href="#contact">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-arabesque" aria-hidden="true">
+      <svg viewBox="0 0 500 500" fill="none">
+        <g stroke="#c8a432" stroke-width="0.8">
+          <polygon points="250,50 270,200 400,100 290,230 420,250 290,270 400,400 270,300 250,450 230,300 100,400 210,270 80,250 210,230 100,100 230,200"/>
+          <circle cx="250" cy="250" r="190"/>
+          <circle cx="250" cy="250" r="150"/>
+          <circle cx="250" cy="250" r="100"/>
+          <circle cx="250" cy="250" r="50"/>
+          <line x1="250" y1="60"  x2="250" y2="440"/>
+          <line x1="60"  y1="250" x2="440" y2="250"/>
+          <line x1="114" y1="114" x2="386" y2="386"/>
+          <line x1="386" y1="114" x2="114" y2="386"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-bismillah">بِسْمِ اللَّهِ</div>
+      <div class="hero-eyebrow"><div class="eyebrow-line"></div>Islamic Center Samarinda · 2026</div>
+      <div class="hero-name-block">
+        <span class="hero-kelas">Kelas</span>
+        <span class="hero-number"><span class="gold-vi">VI</span></span>
+        <span class="hero-akah">AKAH</span>
+      </div>
+      <div class="hero-tags-row">
+        <div class="h-line"></div>
+        <div class="hero-tags">
+          <span class="h-tag">Ramah</span>
+          <span class="h-tag">Kompak</span>
+          <span class="h-tag">Berprestasi</span>
+          <span class="h-tag">Islami</span>
+          <span class="h-tag">2026</span>
+        </div>
+      </div>
+      <p class="hero-bio">
+        Sebuah kelas yang penuh dengan kenangan indah — keceriaan, kebersamaan, dan semangat belajar yang tak pernah padam.
+        <em style="color:var(--gold);font-family:var(--ff-arabic);font-style:italic;">Kelas VI AKAH, Islamic Center Samarinda.</em>
+      </p>
+      <div class="hero-cta">
+        <a href="#about" class="btn-gold"><i class="fas fa-star" style="font-size:.6rem;"></i> Tentang Kami</a>
+        <a href="#contact" class="btn-line">Connect →</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint"><div class="scroll-tick"></div><span>Scroll</span></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="s-label fu">02 / Tentang Kelas</div>
+    <div class="s-title fu d1">About <em>Us</em></div>
+    <div class="about-layout">
+      <!-- Portrait -->
+      <div class="portrait-wrap fu d2">
+        <div class="portrait-islamic-frame">
+          <div class="portrait-corner tl"></div><div class="portrait-corner tr"></div>
+          <div class="portrait-corner bl"></div><div class="portrait-corner br"></div>
+        </div>
+        <div class="portrait-box">
+          <img src="q1.jpeg" alt="Kelas VI AKAH"
+            onerror="this.style.background='linear-gradient(135deg,#18130c,#0f0c07)';this.style.display='block';this.alt='';">
+          <div class="portrait-overlay"></div>
+          <div class="portrait-caption">
+            <div class="portrait-cap-arabic">كَفّ الأَخَوَّة</div>
+            <div class="portrait-cap-name">Kelas VI AKAH</div>
+            <div class="portrait-cap-sub">Islamic Center Samarinda · 2026</div>
+          </div>
+        </div>
+        <div class="about-stats-grid">
+          <div class="a-stat"><div class="a-stat-n">✨</div><div class="a-stat-l">Kompak</div></div>
+          <div class="a-stat"><div class="a-stat-n">📚</div><div class="a-stat-l">Semangat Belajar</div></div>
+          <div class="a-stat"><div class="a-stat-n">🤝</div><div class="a-stat-l">Kebersamaan</div></div>
+          <div class="a-stat"><div class="a-stat-n">☪️</div><div class="a-stat-l">Islami</div></div>
+        </div>
+      </div>
+
+      <!-- About Body -->
+      <div class="about-body fu d3">
+        <div class="about-right-cols">
+          <div>
+            <p>Kelas VI AKAH adalah kelas yang <em>hangat dan ramah</em> — di mana setiap murid saling mendukung dan menghargai satu sama lain.</p>
+            <p>Dengan semangat belajar yang tinggi dan kebersamaan yang erat, kelas ini bukan sekadar ruangan belajar, melainkan sebuah <em>rumah kedua</em> yang penuh kenangan tak terlupakan.</p>
+            <p>Dipenuhi dengan tawa, kerja keras, dan doa — Kelas VI AKAH adalah bukti bahwa <em>kebaikan</em> selalu datang bagi mereka yang berjuang bersama.</p>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-head"><div class="skill-name"><i class="fas fa-book-open"></i> Semangat Belajar</div><div class="skill-pct">90%</div></div>
+                <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-head"><div class="skill-name"><i class="fas fa-gamepad"></i> Semangat Bermain</div><div class="skill-pct">94%</div></div>
+                <div class="skill-track"><div class="skill-fill" data-w="94"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-head"><div class="skill-name"><i class="fas fa-users"></i> Kebersamaan</div><div class="skill-pct">∞</div></div>
+                <div class="skill-track"><div class="skill-fill" data-w="100"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-head"><div class="skill-name"><i class="fas fa-comments"></i> Diskusi</div><div class="skill-pct">80%</div></div>
+                <div class="skill-track"><div class="skill-fill" data-w="80"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="hobby-panel">
+            <div class="hobby-panel-title">✦ Kegiatan Kelas</div>
+            <div class="hobby-items">
+              <div class="hobby-item"><div class="hobby-icon">📖</div><div>Belajar Bersama</div></div>
+              <div class="hobby-item"><div class="hobby-icon">🌙</div><div>Shalat Berjamaah</div></div>
+              <div class="hobby-item"><div class="hobby-icon">⚽</div><div>Olahraga &amp; Games</div></div>
+              <div class="hobby-item"><div class="hobby-icon">🎨</div><div>Seni &amp; Kreasi</div></div>
+              <div class="hobby-item"><div class="hobby-icon">🏆</div><div>Lomba &amp; Prestasi</div></div>
+              <div class="hobby-item"><div class="hobby-icon">🤲</div><div>Doa &amp; Dzikir</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT IS CLASS ===== -->
+  <section id="whatisclass">
+    <div class="s-label fu">03 / Identitas</div>
+    <div class="s-title fu d1">Apa itu Kelas <em>VI AKAH</em>?</div>
+    <div class="class-info-layout">
+      <div class="class-desc-box fu d2">
+        <div class="class-quote">وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى</div>
+        <p>Kelas VI AKAH adalah kelas yang berada di <em>Islamic Center Samarinda</em> — salah satu sekolah Islam terkemuka di Kalimantan Timur.</p>
+        <p>Dengan bimbingan guru-guru yang luar biasa, kami tumbuh bukan hanya dalam ilmu akademik, tetapi juga dalam <em>karakter islami</em> yang kuat — sabar, jujur, rendah hati, dan penuh kasih.</p>
+        <p>Di sinilah kami menemukan <em>persahabatan tulus</em> yang insyaallah akan terkenang selamanya.</p>
+      </div>
+      <div class="stats-panel fu d3">
+        <div class="stats-panel-title">Profil Kelas</div>
+        <div class="stat-item">
+          <div class="stat-label-row"><div class="stat-label">Belajar</div><div class="stat-value">90%</div></div>
+          <div class="stat-track"><div class="stat-fill" data-w="90"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label-row"><div class="stat-label">Bermain</div><div class="stat-value">94%</div></div>
+          <div class="stat-track"><div class="stat-fill" data-w="94"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label-row"><div class="stat-label">Kebersamaan</div><div class="stat-value">∞</div></div>
+          <div class="stat-track"><div class="stat-fill" data-w="100"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label-row"><div class="stat-label">Diskusi</div><div class="stat-value">80%</div></div>
+          <div class="stat-track"><div class="stat-fill" data-w="80"></div></div>
+        </div>
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+          <div style="font-family:var(--ff-mono);font-size:.58rem;color:var(--muted);letter-spacing:.15em;margin-bottom:1rem;text-transform:uppercase;">Info Kelas</div>
+          <div style="display:flex;flex-direction:column;gap:.7rem;">
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-size:.8rem;color:var(--muted2);font-family:var(--ff-cin);">Sekolah</span>
+              <span style="font-family:var(--ff-mono);font-size:.62rem;color:var(--cream);">Islamic Center Samarinda</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-size:.8rem;color:var(--muted2);font-family:var(--ff-cin);">Kota</span>
+              <span style="font-family:var(--ff-mono);font-size:.62rem;color:var(--cream);">Samarinda, Kalimantan Timur</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="font-size:.8rem;color:var(--muted2);font-family:var(--ff-cin);">Tahun</span>
+              <span style="font-family:var(--ff-mono);font-size:.62rem;color:var(--gold);">2025 / 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE ===== -->
+  <div class="quote-block">
+    <div class="quote-ornament-top">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <div class="quote-arabic fu">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+    <div class="quote-text fu d1">"Sesungguhnya bersama kesulitan ada kemudahan — dan bersama kelas ini, segala beban terasa ringan."</div>
+    <div class="quote-author fu d2">Kelas VI AKAH · Islamic Center Samarinda</div>
+    <div class="quote-ornament-bottom">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <div class="s-label fu">04 / Kenangan</div>
+    <div class="s-title fu d1">Foto <em>Kenangan</em></div>
+    <p class="gallery-intro fu d2">Setiap foto menyimpan satu cerita. Setiap momen adalah hadiah.</p>
+    <div id="galleryContainer" class="fu d3">
+      <div class="photo-grid">
+        <div class="photo-cell">
+          <img src="q1.jpeg"  alt="Kelas VI AKAH"    onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>01</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Kelas VI AKAH</div></div>
+        </div>
+        <div class="photo-cell">
+          <img src="w1.jpeg"  alt="Kenangan 2"       onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>02</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Kenangan Bersama</div></div>
+        </div>
+        <div class="photo-cell">
+          <img src="p12.jpeg" alt="Kenangan 3"       onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>03</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Momen Berharga</div></div>
+        </div>
+        <div class="photo-cell">
+          <img src="m2.jpeg"  alt="Kenangan 4"       onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>04</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Saat Berbahagia</div></div>
+        </div>
+        <div class="photo-cell">
+          <img src="e3.jpeg"  alt="Kenangan 5"       onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>05</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Ceria Bersama</div></div>
+        </div>
+        <div class="photo-cell">
+          <img src="t42.jpeg" alt="Kenangan 6"       onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;\'><div style=\'font-family:var(--ff-head);font-size:2rem;font-weight:700;color:rgba(200,164,50,.15);\'>06</div><div style=\'font-family:var(--ff-mono);font-size:.5rem;color:var(--muted);letter-spacing:.15em;\'>FOTO KENANGAN</div></div>'">
+          <div class="photo-cell-overlay"><div class="photo-cell-label">Kenangan Indah</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="s-label fu">05 / Kegiatan</div>
+    <div class="s-title fu d1">Skill &amp; <em>Hobi</em></div>
+    <div class="skills-two-col">
+      <div class="skill-cats">
+        <div class="fu">
+          <div class="skill-cat-title">Kegiatan Favorit</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Membaca</span><span class="skill-pill">Shalat Berjamaah</span>
+            <span class="skill-pill">Olahraga</span><span class="skill-pill">Bernyanyi</span>
+            <span class="skill-pill">Menggambar</span><span class="skill-pill">Masak-masakan</span>
+          </div>
+        </div>
+        <div class="fu d1">
+          <div class="skill-cat-title">Makanan Favorit Kelas</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Mie Ayam</span><span class="skill-pill">Bakso</span>
+            <span class="skill-pill">Nasi Goreng</span><span class="skill-pill">Soto Samarinda</span>
+            <span class="skill-pill">Jajanan Pasar</span><span class="skill-pill">Es Teh</span>
+          </div>
+        </div>
+        <div class="fu d2">
+          <div class="skill-cat-title">Mata Pelajaran Favorit</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Quran &amp; Hadist</span><span class="skill-pill">Matematika</span>
+            <span class="skill-pill">Bahasa Indonesia</span><span class="skill-pill">IPA</span>
+            <span class="skill-pill">Seni Budaya</span><span class="skill-pill">Olahraga</span>
+          </div>
+        </div>
+      </div>
+      <div class="skills-photo-col fu d2">
+        <div class="skills-photo-title">Foto Kenangan 1 Kelas</div>
+        <div class="mini-photo-grid">
+          <div class="mini-photo-cell">
+            <img src="y2.jpeg" alt="Foto kelas"   onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>01</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+          </div>
+          <div class="mini-photo-cell">
+            <img src="o2.jpeg" alt="Foto kelas 2" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>02</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+          </div>
+          <div class="mini-photo-cell">
+            <img src="p2.jpeg" alt="Foto kelas 3" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>03</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+          </div>
+          <div class="mini-photo-cell">
+            <img src="v2.jpeg" alt="Foto kelas 4" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'mini-photo-no-img\'><div class=\'np-num\'>04</div><div class=\'np-lbl\'>KENANGAN</div></div>'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="s-label fu" style="justify-content:center;">06 / Connect</div>
+      <div class="contact-arabic fu">تَوَاصَلُوا</div>
+      <h2 class="contact-headline fu d1">Let's <em>Connect.</em></h2>
+      <p class="contact-sub fu d2">Ikuti perjalanan Kelas VI AKAH — kenangan, cerita, dan momen berharga yang terus bertambah. 🌟</p>
+      <div class="fu d3">
+        <a href="https://www.instagram.com/class.vi_akah?igsh=aHJ1dGYycjA4ZXYz" target="_blank" class="ig-cta">
+          <i class="fab fa-instagram" style="font-size:1.1rem;"></i>@class.vi_akah
+        </a>
+      </div>
+      <div class="contact-note fu" style="transition-delay:.32s;">
+        <span>✦</span><span>Islamic Center Samarinda</span><span>✦</span>
+        <span>Kelas VI AKAH</span><span>✦</span><span>2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo"><div class="nav-logo-gem"></div>VI AKAH</div>
+      <div class="footer-center"><div class="footer-arabic">جَزَاكُمُ اللَّهُ خَيْرًا</div></div>
+      <span>© 2026 · <span class="f-gold">Kelas VI AKAH · Islamic Center Samarinda</span></span>
+    </div>
+  </footer>
+
+</div><!-- /main -->
+
+<!-- ===== AUDIO ===== -->
+<audio id="bgAudio" loop preload="auto">
+  <source src="w3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script src="main.js"></script>
+
+</body>
+</html>
